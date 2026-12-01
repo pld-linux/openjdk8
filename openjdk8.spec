@@ -14,20 +14,20 @@
 # class data version seen with file(1) that this jvm is able to load
 %define		_classdataversion 52.0
 
-%define	ver_u	512
+%define	ver_u	514
 
 Summary:	Open-source implementation of the Java Platform, Standard Edition
 Summary(pl.UTF-8):	Wolnoźródłowa implementacja Java 8 SE
 Name:		openjdk8
 Version:	1.8.0.%{ver_u}
-Release:	3
+Release:	1
 Epoch:		1
 License:	GPL v2
 Group:		Development/Languages/Java
 Source0:	https://github.com/openjdk/jdk8u/archive/jdk8u%{ver_u}-ga/%{name}-%{version}.tar.gz
-# Source0-md5:	c67117296d8f1f1acb5a57580665c6c2
-Source1:	https://github.com/openjdk/aarch32-port-jdk8u/archive/jdk8u%{ver_u}-ga-aarch32-20261106/%{name}-aarch32-%{version}.tar.gz
-# Source1-md5:	ba0ad9602321a7ac09a686a052865787
+# Source0-md5:	779f8e58e97cd4e5841d60122c2cb34a
+Source1:	https://github.com/openjdk/aarch32-port-jdk8u/archive/jdk8u%{ver_u}-ga-aarch32-20261119/%{name}-aarch32-%{version}.tar.gz
+# Source1-md5:	ffd6008301de730c41e820578d4fe485
 Source2:	make-cacerts.sh
 Patch0:		adjust-mflags.patch
 Patch1:		format_strings.patch
@@ -568,6 +568,9 @@ ln -sf  "%{jredir}/bin/java" $RPM_BUILD_ROOT%{_bindir}
 ln -s "%{jredir}/lib/%{jre_arch}/jli/libjli.so" "$RPM_BUILD_ROOT%{dstdir}/lib/%{jre_arch}/jli"
 ln -s "%{jredir}/lib/%{jre_arch}/libjawt.so" "$RPM_BUILD_ROOT%{dstdir}/lib/%{jre_arch}"
 
+# packaged as %doc from the image
+%{__rm} $RPM_BUILD_ROOT%{dstdir}/{,jre/}{ASSEMBLY_EXCEPTION,LICENSE,THIRD_PARTY_README}
+
 # keep configuration in %{_sysconfdir} (not all *.properties go there)
 for config in management security \
 		logging.properties net.properties sound.properties; do
@@ -723,7 +726,7 @@ rm -rf $RPM_BUILD_ROOT
 %{dstdir}/lib/tools.jar
 %dir %{dstdir}/lib/%{jre_arch}
 %dir %{dstdir}/lib/%{jre_arch}/jli
-%attr(755,root,root) %{dstdir}/lib/%{jre_arch}/jli/*.so
+%{dstdir}/lib/%{jre_arch}/jli/*.so
 %{?with_systemtap:%{dstdir}/tapset}
 
 %files default-jre
@@ -803,42 +806,42 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 %dir %{jredir}/lib/%{jre_arch}
 %dir %{jredir}/lib/%{jre_arch}/jli
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/jli/*.so
+%{jredir}/lib/%{jre_arch}/jli/*.so
 %dir %{jredir}/lib/%{jre_arch}/%{jvm_type}
 %{jredir}/lib/%{jre_arch}/%{jvm_type}/Xusage.txt
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/%{jvm_type}/*.so
+%{jredir}/lib/%{jre_arch}/%{jvm_type}/*.so
 %{jredir}/lib/%{jre_arch}/jvm.cfg
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libattach.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libawt.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libawt_headless.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libdt_socket.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libhprof.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libinstrument.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libj2gss.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libj2pcsc.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libj2pkcs11.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libjaas_unix.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libjava.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libsctp.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libjava_crw_demo.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libjavajpeg.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libjavalcms.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libjdwp.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libjsdt.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libjsig.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libjsound.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libmanagement.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libmlib_image.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libnet.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libnio.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libnpt.so
+%{jredir}/lib/%{jre_arch}/libattach.so
+%{jredir}/lib/%{jre_arch}/libawt.so
+%{jredir}/lib/%{jre_arch}/libawt_headless.so
+%{jredir}/lib/%{jre_arch}/libdt_socket.so
+%{jredir}/lib/%{jre_arch}/libhprof.so
+%{jredir}/lib/%{jre_arch}/libinstrument.so
+%{jredir}/lib/%{jre_arch}/libj2gss.so
+%{jredir}/lib/%{jre_arch}/libj2pcsc.so
+%{jredir}/lib/%{jre_arch}/libj2pkcs11.so
+%{jredir}/lib/%{jre_arch}/libjaas_unix.so
+%{jredir}/lib/%{jre_arch}/libjava.so
+%{jredir}/lib/%{jre_arch}/libsctp.so
+%{jredir}/lib/%{jre_arch}/libjava_crw_demo.so
+%{jredir}/lib/%{jre_arch}/libjavajpeg.so
+%{jredir}/lib/%{jre_arch}/libjavalcms.so
+%{jredir}/lib/%{jre_arch}/libjdwp.so
+%{jredir}/lib/%{jre_arch}/libjsdt.so
+%{jredir}/lib/%{jre_arch}/libjsig.so
+%{jredir}/lib/%{jre_arch}/libjsound.so
+%{jredir}/lib/%{jre_arch}/libmanagement.so
+%{jredir}/lib/%{jre_arch}/libmlib_image.so
+%{jredir}/lib/%{jre_arch}/libnet.so
+%{jredir}/lib/%{jre_arch}/libnio.so
+%{jredir}/lib/%{jre_arch}/libnpt.so
 %ifnarch %{arm} x32
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libsaproc.so
+%{jredir}/lib/%{jre_arch}/libsaproc.so
 %endif
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libsunec.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libunpack.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libverify.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libzip.so
+%{jredir}/lib/%{jre_arch}/libsunec.so
+%{jredir}/lib/%{jre_arch}/libunpack.so
+%{jredir}/lib/%{jre_arch}/libverify.so
+%{jredir}/lib/%{jre_arch}/libzip.so
 %{jredir}/lib/images
 %{jredir}/lib/management
 %{jredir}/lib/security
@@ -882,18 +885,18 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) %{dstdir}/bin/hsdb
 %attr(755,root,root) %{jredir}/bin/policytool
 %attr(755,root,root) %{dstdir}/bin/policytool
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libawt_xawt.so
-%attr(755,root,root) %{dstdir}/lib/%{jre_arch}/libjawt.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libjawt.so
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libsplashscreen.so
+%{jredir}/lib/%{jre_arch}/libawt_xawt.so
+%{dstdir}/lib/%{jre_arch}/libjawt.so
+%{jredir}/lib/%{jre_arch}/libjawt.so
+%{jredir}/lib/%{jre_arch}/libsplashscreen.so
 
 %files jre-alsa
 %defattr(644,root,root,755)
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libjsoundalsa.so
+%{jredir}/lib/%{jre_arch}/libjsoundalsa.so
 
 %files jre-freetype
 %defattr(644,root,root,755)
-%attr(755,root,root) %{jredir}/lib/%{jre_arch}/libfontmanager.so
+%{jredir}/lib/%{jre_arch}/libfontmanager.so
 
 %files default-jar
 %defattr(644,root,root,755)
